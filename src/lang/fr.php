@@ -140,4 +140,7 @@ return [
     'modifier.annuler'      => 'Annuler',
     'mes_voyages.modifie'   => 'Voyage modifié.',
     'mes_voyages.modifie_choix_annule' => 'Voyage modifié. Les critères ont changé : choisissez à nouveau le vol et l\'hôtel.',
+    'tache.err_libelle'    => 'Le libellé de la tâche est obligatoire (255 caractères maximum).',
+    'utilisateur.err_role' => 'Rôle invalide.',
+    'voyage.err_statut'    => 'Statut invalide.',
 ];
