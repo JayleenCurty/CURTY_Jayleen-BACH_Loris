@@ -84,7 +84,7 @@ class Utilisateur {
 
     public function setRole(string $role): void {
         if (!in_array($role, self::ROLES, true)) {
-            throw new InvalidArgumentException('Rôle invalide.');
+            throw new InvalidArgumentException(Lang::t('utilisateur.err_role'));
         }
 
         $this->role = $role;

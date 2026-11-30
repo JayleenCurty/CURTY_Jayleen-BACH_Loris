@@ -138,7 +138,7 @@ class Voyage {
 
     public function setStatut(string $statut): void {
         if (!in_array($statut, self::STATUTS, true)) {
-            throw new InvalidArgumentException('Statut invalide.');
+            throw new InvalidArgumentException(Lang::t('voyage.err_statut'));
         }
 
         $this->statut = $statut;

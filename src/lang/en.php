@@ -140,4 +140,7 @@ return [
     'modifier.annuler'      => 'Cancel',
     'mes_voyages.modifie'   => 'Trip updated.',
     'mes_voyages.modifie_choix_annule' => 'Trip updated. The criteria changed: please choose the flight and hotel again.',
+    'tache.err_libelle'    => 'The task label is required (255 characters maximum).',
+    'utilisateur.err_role' => 'Invalid role.',
+    'voyage.err_statut'    => 'Invalid status.',
 ];

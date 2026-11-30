@@ -3,6 +3,7 @@
 namespace Taches;
 
 use InvalidArgumentException;
+use Lang;
 
 // Une tâche de la checklist d'un voyage.
 class Tache {
@@ -41,7 +42,7 @@ class Tache {
         $libelle = trim($libelle);
 
         if ($libelle === '' || mb_strlen($libelle) > self::LIBELLE_MAX) {
-            throw new InvalidArgumentException('Le libellé de la tâche est obligatoire (255 caractères maximum).');
+            throw new InvalidArgumentException(Lang::t('tache.err_libelle'));
         }
 
         $this->libelle = $libelle;
