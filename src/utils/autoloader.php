@@ -1,5 +1,5 @@
 <?php
-// Chargement automatique des classes (même principe que l'autoloader du cours).
+// Chargement automatique des classes
 // Quand PHP rencontre une classe inconnue, il appelle cette fonction avec son nom complet,
 // namespace compris. Exemples :
 //   Database             → src/classes/Database.php
