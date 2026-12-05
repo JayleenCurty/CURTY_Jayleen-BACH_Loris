@@ -143,4 +143,12 @@ return [
     'tache.err_libelle'    => 'Le libellé de la tâche est obligatoire (255 caractères maximum).',
     'utilisateur.err_role' => 'Rôle invalide.',
     'voyage.err_statut'    => 'Statut invalide.',
+
+    // Administration
+    'nav.admin' => 'Administration',
+    'admin.titre_page' => 'Administration',
+    'admin.titre' => 'Administration du catalogue',
+    'admin.destinations' => 'Destinations',
+    'admin.vols' => 'Vols',
+    'admin.hotels' => 'Hôtels',
 ];

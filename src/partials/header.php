@@ -27,6 +27,11 @@ $langue              = Lang::code();
             <?php if ($utilisateurConnecte !== null): ?>
                 <span class="bonjour"><?= htmlspecialchars(Lang::t('nav.bonjour', ['prenom' => $utilisateurConnecte['prenom']])) ?></span>
                 <a href="mes-voyages.php"><?= htmlspecialchars(Lang::t('nav.mes_voyages')) ?></a>
+
+                <?php if ($utilisateurConnecte['role'] === 'admin'): ?>
+                    <a href="admin.php"><?= htmlspecialchars(Lang::t('nav.admin')) ?></a>
+                <?php endif; ?>
+
                 <a href="deconnexion.php"><?= htmlspecialchars(Lang::t('nav.deconnexion')) ?></a>
             <?php else: ?>
                 <a href="connexion.php"><?= htmlspecialchars(Lang::t('nav.connexion')) ?></a>

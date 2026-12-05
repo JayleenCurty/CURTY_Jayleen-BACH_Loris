@@ -54,4 +54,15 @@ class Auth {
             exit;
         }
     }
+    // À appeler en haut des pages réservées aux administrateurs
+    public static function exigerAdmin(): void {
+        // 1. Authentification : il faut être connecté
+        self::exigerConnexion();
+        // 2. Autorisation : il faut avoir le rôle admin
+        if ($_SESSION['utilisateur']['role'] !== 'admin') {
+            // Refuse l'accès avec une erreur 403 Forbidden
+            http_response_code(403);
+            exit('Accès refusé');
+        }
+    }
 }
