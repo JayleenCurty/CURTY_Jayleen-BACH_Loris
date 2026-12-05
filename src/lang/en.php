@@ -143,4 +143,12 @@ return [
     'tache.err_libelle'    => 'The task label is required (255 characters maximum).',
     'utilisateur.err_role' => 'Invalid role.',
     'voyage.err_statut'    => 'Invalid status.',
+
+    // Administration
+    'nav.admin' => 'Administration',
+    'admin.titre_page' => 'Administration',
+    'admin.titre' => 'Catalogue administration',
+    'admin.destinations' => 'Destinations',
+    'admin.vols' => 'Flights',
+    'admin.hotels' => 'Hotels',
 ];
