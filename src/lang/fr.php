@@ -151,4 +151,5 @@ return [
     'admin.destinations' => 'Destinations',
     'admin.vols' => 'Vols',
     'admin.hotels' => 'Hôtels',
+    'admin.acces_refuse' => 'Accès refusé.',
 ];

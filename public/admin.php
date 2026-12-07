@@ -12,12 +12,9 @@ require __DIR__ . '/../src/partials/header.php';
 <main class="page">
     <h1><?= htmlspecialchars(Lang::t('admin.titre')) ?></h1>
     <ul>
-        <li><?= htmlspecialchars(Lang::t('admin.destinations')) ?> : <?=
-                                                                        $destinationsManager->compter() ?></li>
-        <li><?= htmlspecialchars(Lang::t('admin.vols')) ?> : <?=
-                                                                $volsManager->compter() ?></li>
-        <li><?= htmlspecialchars(Lang::t('admin.hotels')) ?> : <?=
-                                                                $hotelsManager->compter() ?></li>
+        <li><?= htmlspecialchars(Lang::t('admin.destinations')) ?> : <?= htmlspecialchars((string) $destinationsManager->compter()) ?></li>
+        <li><?= htmlspecialchars(Lang::t('admin.vols')) ?> : <?= htmlspecialchars((string) $volsManager->compter()) ?></li>
+        <li><?= htmlspecialchars(Lang::t('admin.hotels')) ?> : <?= htmlspecialchars((string) $hotelsManager->compter()) ?></li>
     </ul>
 </main>
 <?php require __DIR__ . '/../src/partials/footer.php'; ?>
