@@ -62,7 +62,7 @@ class Auth {
         if ($_SESSION['utilisateur']['role'] !== 'admin') {
             // Refuse l'accès avec une erreur 403 Forbidden
             http_response_code(403);
-            exit('Accès refusé');
+            exit(Lang::t('admin.acces_refuse'));
         }
     }
 }
