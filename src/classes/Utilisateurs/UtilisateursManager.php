@@ -57,6 +57,24 @@ class UtilisateursManager {
         return (int) $this->database->getPdo()->lastInsertId();
     }
 
+    // Liste de tous les utilisateurs avec leur nombre de voyages (pour la page admin).
+    // Retourne des tableaux (et non des objets Utilisateur) car la colonne nb_voyages
+    // est calculée : elle n'existe pas dans la table utilisateur.
+    // LEFT JOIN : on garde aussi les utilisateurs qui n'ont encore aucun voyage (0).
+    // Le mot de passe n'est jamais sélectionné.
+    public function getUtilisateursAvecNombreVoyages(): array {
+        $sql = 'SELECT u.id, u.prenom, u.nom, u.email, u.role, COUNT(v.id) AS nb_voyages
+                FROM utilisateur u
+                LEFT JOIN voyage v ON v.id_utilisateur = u.id
+                GROUP BY u.id, u.prenom, u.nom, u.email, u.role
+                ORDER BY u.nom, u.prenom';
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->execute();
+
+        return $stmt->fetchAll();
+    }
+
     // Transforme une ligne de la base (tableau) en objet Utilisateur
     private function creerUtilisateur(array $ligne): Utilisateur {
         $utilisateur = new Utilisateur();

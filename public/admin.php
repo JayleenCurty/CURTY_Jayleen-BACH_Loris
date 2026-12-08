@@ -1,20 +1,99 @@
 <?php
 require_once __DIR__ . '/../src/utils/autoloader.php';
+
+use Destinations\DestinationsManager;
+use Hotels\HotelsManager;
+use Utilisateurs\UtilisateursManager;
+use Vols\VolsManager;
+
 // Page réservée aux administrateurs (connecté + rôle admin)
 Auth::exigerAdmin();
-$destinationsManager = new Destinations\DestinationsManager();
-$volsManager = new Vols\VolsManager();
-$hotelsManager = new Hotels\HotelsManager();
+
+$destinationsManager = new DestinationsManager();
+$volsManager         = new VolsManager();
+$hotelsManager       = new HotelsManager();
+$utilisateursManager = new UtilisateursManager();
+
+// Données affichées sur la page
+$destinations = $destinationsManager->getToutesDestinations();
+$utilisateurs = $utilisateursManager->getUtilisateursAvecNombreVoyages();
+
+// Message après l'ajout d'une destination (admin-destination-creer.php redirige vers admin.php?ajout=ok)
+$ajoutReussi = ($_GET['ajout'] ?? '') === 'ok';
+
 $titrePage = Lang::t('admin.titre_page');
-$cssPage = 'mes-voyages';
+$cssPage   = 'admin';
 require __DIR__ . '/../src/partials/header.php';
 ?>
+
 <main class="page">
     <h1><?= htmlspecialchars(Lang::t('admin.titre')) ?></h1>
-    <ul>
-        <li><?= htmlspecialchars(Lang::t('admin.destinations')) ?> : <?= htmlspecialchars((string) $destinationsManager->compter()) ?></li>
-        <li><?= htmlspecialchars(Lang::t('admin.vols')) ?> : <?= htmlspecialchars((string) $volsManager->compter()) ?></li>
-        <li><?= htmlspecialchars(Lang::t('admin.hotels')) ?> : <?= htmlspecialchars((string) $hotelsManager->compter()) ?></li>
+
+    <?php if ($ajoutReussi): ?>
+        <p class="succes"><?= htmlspecialchars(Lang::t('admin.ajout_ok')) ?></p>
+    <?php endif; ?>
+
+    <!-- 1. Les chiffres du catalogue -->
+    <ul class="admin-chiffres">
+        <li><strong><?= htmlspecialchars((string) $destinationsManager->compter()) ?></strong> <?= htmlspecialchars(Lang::t('admin.destinations')) ?></li>
+        <li><strong><?= htmlspecialchars((string) $volsManager->compter()) ?></strong> <?= htmlspecialchars(Lang::t('admin.vols')) ?></li>
+        <li><strong><?= htmlspecialchars((string) $hotelsManager->compter()) ?></strong> <?= htmlspecialchars(Lang::t('admin.hotels')) ?></li>
     </ul>
+
+    <!-- 2. Liste des destinations -->
+    <section class="admin-section">
+        <div class="admin-entete">
+            <h2><?= htmlspecialchars(Lang::t('admin.destinations')) ?></h2>
+            <a href="admin-destination-creer.php" class="btn"><?= htmlspecialchars(Lang::t('admin.ajouter_destination')) ?></a>
+        </div>
+
+        <table class="admin-tableau">
+            <thead>
+                <tr>
+                    <th><?= htmlspecialchars(Lang::t('admin.col_ville')) ?></th>
+                    <th><?= htmlspecialchars(Lang::t('admin.col_pays')) ?></th>
+                    <th><?= htmlspecialchars(Lang::t('admin.col_code')) ?></th>
+                    <th><?= htmlspecialchars(Lang::t('admin.col_type')) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($destinations as $destination): ?>
+                    <tr>
+                        <td><?= htmlspecialchars(Lang::choisir($destination->getVille(), $destination->getVilleEn())) ?></td>
+                        <td><?= htmlspecialchars(Lang::choisir($destination->getPays(), $destination->getPaysEn())) ?></td>
+                        <td><?= htmlspecialchars($destination->getCodeAeroport()) ?></td>
+                        <td><?= htmlspecialchars(ucfirst(Lang::t('type_destination.' . $destination->getTypeDestination()))) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 3. Liste des utilisateurs -->
+    <section class="admin-section">
+        <h2><?= htmlspecialchars(Lang::t('admin.utilisateurs')) ?></h2>
+
+        <table class="admin-tableau">
+            <thead>
+                <tr>
+                    <th><?= htmlspecialchars(Lang::t('admin.col_nom')) ?></th>
+                    <th><?= htmlspecialchars(Lang::t('admin.col_email')) ?></th>
+                    <th><?= htmlspecialchars(Lang::t('admin.col_role')) ?></th>
+                    <th><?= htmlspecialchars(Lang::t('admin.col_voyages')) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($utilisateurs as $utilisateur): ?>
+                    <tr>
+                        <td><?= htmlspecialchars(Lang::t('admin.nom_complet', ['prenom' => $utilisateur['prenom'], 'nom' => $utilisateur['nom']])) ?></td>
+                        <td><?= htmlspecialchars($utilisateur['email']) ?></td>
+                        <td><?= htmlspecialchars(Lang::t('role.' . $utilisateur['role'])) ?></td>
+                        <td><?= htmlspecialchars((string) $utilisateur['nb_voyages']) ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </section>
 </main>
+
 <?php require __DIR__ . '/../src/partials/footer.php'; ?>

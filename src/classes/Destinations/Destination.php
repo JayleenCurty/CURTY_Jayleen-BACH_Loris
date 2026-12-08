@@ -2,8 +2,15 @@
 
 namespace Destinations;
 
-// Une destination du catalogue (lecture seule pour l'instant : modifiée par l'admin plus tard).
+use InvalidArgumentException;
+use Lang;
+
+// Une destination du catalogue. L'administrateur peut en ajouter depuis la page admin.
+// Les setters des champs du formulaire vérifient leur valeur (validation côté serveur).
 class Destination {
+    // Types autorisés : les mêmes que l'ENUM de la colonne type_destination
+    const TYPES = ['plage', 'ville', 'montagne', 'nature'];
+
     // Propriétés privées pour assurer l'encapsulation
     private ?int $id = null;
     private string $pays = '';
@@ -63,22 +70,55 @@ class Destination {
     }
 
     public function setPays(string $pays): void {
+        $pays = trim($pays);
+
+        // Obligatoire et 100 caractères maximum (taille de la colonne)
+        if ($pays === '' || mb_strlen($pays) > 100) {
+            throw new InvalidArgumentException(Lang::t('admin.err_pays'));
+        }
+
         $this->pays = $pays;
     }
 
     public function setPaysEn(?string $paysEn): void {
+        $paysEn = trim((string) $paysEn);
+
+        if ($paysEn === '' || mb_strlen($paysEn) > 100) {
+            throw new InvalidArgumentException(Lang::t('admin.err_pays'));
+        }
+
         $this->paysEn = $paysEn;
     }
 
     public function setVille(string $ville): void {
+        $ville = trim($ville);
+
+        if ($ville === '' || mb_strlen($ville) > 100) {
+            throw new InvalidArgumentException(Lang::t('admin.err_ville'));
+        }
+
         $this->ville = $ville;
     }
 
     public function setVilleEn(?string $villeEn): void {
+        $villeEn = trim((string) $villeEn);
+
+        if ($villeEn === '' || mb_strlen($villeEn) > 100) {
+            throw new InvalidArgumentException(Lang::t('admin.err_ville'));
+        }
+
         $this->villeEn = $villeEn;
     }
 
+    // Code IATA de l'aéroport : exactement 3 lettres, enregistré en majuscules (ex. BCN)
     public function setCodeAeroport(string $codeAeroport): void {
+        $codeAeroport = strtoupper(trim($codeAeroport));
+
+        // ctype_alpha vérifie que le texte ne contient que des lettres
+        if (strlen($codeAeroport) !== 3 || !ctype_alpha($codeAeroport)) {
+            throw new InvalidArgumentException(Lang::t('admin.err_code'));
+        }
+
         $this->codeAeroport = $codeAeroport;
     }
 
@@ -95,6 +135,11 @@ class Destination {
     }
 
     public function setTypeDestination(string $typeDestination): void {
+        // La valeur doit faire partie de l'ENUM, sinon MariaDB refuserait l'enregistrement
+        if (!in_array($typeDestination, self::TYPES, true)) {
+            throw new InvalidArgumentException(Lang::t('admin.err_type'));
+        }
+
         $this->typeDestination = $typeDestination;
     }
 }
