@@ -181,4 +181,14 @@ return [
     'admin.nom_complet'          => '{prenom} {nom}',
     'role.user'                  => 'Utilisateur',
     'role.admin'                 => 'Administrateur',
+
+    // Profil
+    'nav.profil'          => 'Mon profil',
+    'profil.titre_page'   => 'Mon profil',
+    'profil.titre'        => 'Mon profil',
+    'profil.sous_titre'   => 'Modifiez vos informations personnelles.',
+    'profil.nouveau_mdp'  => 'Nouveau mot de passe',
+    'profil.aide_mdp'     => 'Laissez vide pour garder le mot de passe actuel.',
+    'profil.bouton'       => 'Enregistrer',
+    'profil.modifie'      => 'Profil mis à jour.',
 ];

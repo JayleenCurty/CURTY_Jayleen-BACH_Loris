@@ -181,4 +181,14 @@ return [
     'admin.nom_complet'          => '{prenom} {nom}',
     'role.user'                  => 'User',
     'role.admin'                 => 'Administrator',
+
+    // Profile
+    'nav.profil'          => 'My profile',
+    'profil.titre_page'   => 'My profile',
+    'profil.titre'        => 'My profile',
+    'profil.sous_titre'   => 'Update your personal information.',
+    'profil.nouveau_mdp'  => 'New password',
+    'profil.aide_mdp'     => 'Leave empty to keep your current password.',
+    'profil.bouton'       => 'Save',
+    'profil.modifie'      => 'Profile updated.',
 ];
