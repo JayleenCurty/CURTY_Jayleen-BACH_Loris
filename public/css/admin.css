@@ -1,0 +1,89 @@
+/* Page Administration : chiffres du catalogue et tableaux */
+
+.page h1 {
+	font-size: 2rem;
+	margin: 2rem 0 1.5rem;
+}
+
+.succes {
+	padding: 0.7rem 0.9rem;
+	border-radius: 8px;
+	margin-bottom: 1.25rem;
+	background: #e3f4ea;
+	color: #1e6b3a;
+}
+
+/* Les trois chiffres côte à côte */
+.admin-chiffres {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	list-style: none;
+	padding: 0;
+	margin-bottom: 2.5rem;
+}
+
+.admin-chiffres li {
+	flex: 1;
+	min-width: 150px;
+	padding: 1rem 1.25rem;
+	border: 2px solid #1d1d1d;
+	border-radius: 12px;
+	background: #f2fbfa;
+}
+
+.admin-chiffres strong {
+	display: block;
+	font-size: 2rem;
+}
+
+.admin-section {
+	margin-bottom: 3rem;
+}
+
+.admin-entete {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin-bottom: 1rem;
+}
+
+.admin-section h2 {
+	font-size: 1.4rem;
+	margin-bottom: 1rem;
+}
+
+.admin-entete h2 {
+	margin-bottom: 0;
+}
+
+/* Tableaux */
+.admin-tableau {
+	width: 100%;
+	border-collapse: collapse;
+	background: #f2fbfa;
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+.admin-tableau th,
+.admin-tableau td {
+	padding: 0.7rem 0.9rem;
+	text-align: left;
+	border-bottom: 1px solid #c9dedd;
+}
+
+.admin-tableau th {
+	background: #1d1d1d;
+	color: #fff;
+	font-weight: 600;
+}
+
+/* Sur téléphone, le tableau peut défiler horizontalement */
+@media (max-width: 700px) {
+	.admin-section {
+		overflow-x: auto;
+	}
+}

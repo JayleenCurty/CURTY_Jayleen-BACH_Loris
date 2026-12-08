@@ -155,3 +155,13 @@
 	border-color: #b42318;
 	color: #fff;
 }
+
+/* Zones de texte (descriptions du formulaire admin) : même style que les champs */
+.champ textarea {
+	width: 100%;
+	padding: 0.7rem 0.8rem;
+	border: 1.5px solid #c9dedd;
+	border-radius: 8px;
+	font: inherit;
+	resize: vertical;
+}

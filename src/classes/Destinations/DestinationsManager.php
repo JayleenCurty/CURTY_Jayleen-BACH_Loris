@@ -43,6 +43,38 @@ class DestinationsManager implements ComptableInterface {
         return $ligne === false ? null : $this->creerDestination($ligne);
     }
 
+    // Toutes les destinations, par ordre alphabétique de ville (tableau d'objets Destination)
+    public function getToutesDestinations(): array {
+        $sql = 'SELECT * FROM destination ORDER BY ville';
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->execute();
+
+        return array_map(fn(array $ligne) => $this->creerDestination($ligne), $stmt->fetchAll());
+    }
+
+    // Enregistre une nouvelle destination et retourne son id
+    public function addDestination(Destination $destination): int {
+        $sql = 'INSERT INTO destination
+                    (pays, pays_en, ville, ville_en, code_aeroport, description, description_en, image, type_destination)
+                VALUES
+                    (:pays, :pays_en, :ville, :ville_en, :code_aeroport, :description, :description_en, :image, :type_destination)';
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':pays', $destination->getPays());
+        $stmt->bindValue(':pays_en', $destination->getPaysEn());
+        $stmt->bindValue(':ville', $destination->getVille());
+        $stmt->bindValue(':ville_en', $destination->getVilleEn());
+        $stmt->bindValue(':code_aeroport', $destination->getCodeAeroport());
+        $stmt->bindValue(':description', $destination->getDescription());
+        $stmt->bindValue(':description_en', $destination->getDescriptionEn());
+        $stmt->bindValue(':image', $destination->getImage());
+        $stmt->bindValue(':type_destination', $destination->getTypeDestination());
+        $stmt->execute();
+
+        return (int) $this->database->getPdo()->lastInsertId();
+    }
+
     // Transforme une ligne de la base en objet Destination
     private function creerDestination(array $ligne): Destination {
         $destination = new Destination();
