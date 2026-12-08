@@ -3,6 +3,7 @@
 namespace Utilisateurs;
 
 use Database;
+use PDO;
 
 // Regroupe toutes les requêtes SQL sur la table utilisateur.
 class UtilisateursManager {
@@ -23,6 +24,23 @@ class UtilisateursManager {
         $ligne = $stmt->fetch();
 
         // fetch() retourne false quand il n'y a aucune ligne
+        if ($ligne === false) {
+            return null;
+        }
+
+        return $this->creerUtilisateur($ligne);
+    }
+
+    // Retourne l'utilisateur qui a cet id, ou null s'il n'existe pas
+    public function getUtilisateurParId(int $id): ?Utilisateur {
+        $sql = 'SELECT * FROM utilisateur WHERE id = :id';
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        $ligne = $stmt->fetch();
+
         if ($ligne === false) {
             return null;
         }
@@ -61,6 +79,21 @@ class UtilisateursManager {
     // Retourne des tableaux (et non des objets Utilisateur) car la colonne nb_voyages
     // est calculée : elle n'existe pas dans la table utilisateur.
     // LEFT JOIN : on garde aussi les utilisateurs qui n'ont encore aucun voyage (0).
+    // Enregistre les modifications du profil (le rôle n'est jamais modifié ici)
+    public function updateUtilisateur(Utilisateur $utilisateur): void {
+        $sql = 'UPDATE utilisateur
+                SET prenom = :prenom, nom = :nom, email = :email, mot_de_passe = :mot_de_passe
+                WHERE id = :id';
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':prenom', $utilisateur->getPrenom());
+        $stmt->bindValue(':nom', $utilisateur->getNom());
+        $stmt->bindValue(':email', $utilisateur->getEmail());
+        $stmt->bindValue(':mot_de_passe', $utilisateur->getMotDePasse());
+        $stmt->bindValue(':id', $utilisateur->getId(), PDO::PARAM_INT);
+        $stmt->execute();
+    }
+
     // Le mot de passe n'est jamais sélectionné.
     public function getUtilisateursAvecNombreVoyages(): array {
         $sql = 'SELECT u.id, u.prenom, u.nom, u.email, u.role, COUNT(v.id) AS nb_voyages

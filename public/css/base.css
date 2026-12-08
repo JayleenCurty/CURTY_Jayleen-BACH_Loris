@@ -127,3 +127,20 @@ a {
 	color: var(--texte);
 	font-weight: 700;
 }
+
+.avatar {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.2rem;
+	height: 2.2rem;
+	border-radius: 50%;
+	background-color: #1a9e8f;
+	color: #fff;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.avatar:hover {
+	background-color: #f28c28;
+}
