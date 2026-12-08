@@ -25,8 +25,10 @@ $langue              = Lang::code();
         <a href="index.php" class="logo">GroupTrip</a>
         <nav>
             <?php if ($utilisateurConnecte !== null): ?>
-                <span class="bonjour"><?= htmlspecialchars(Lang::t('nav.bonjour', ['prenom' => $utilisateurConnecte['prenom']])) ?></span>
                 <a href="mes-voyages.php"><?= htmlspecialchars(Lang::t('nav.mes_voyages')) ?></a>
+                <a href="profil.php" class="avatar" title="<?= htmlspecialchars(Lang::t('nav.profil')) ?>">
+                    <?= htmlspecialchars(mb_strtoupper(mb_substr($utilisateurConnecte['prenom'], 0, 1))) ?>
+                </a>
 
                 <?php if ($utilisateurConnecte['role'] === 'admin'): ?>
                     <a href="admin.php"><?= htmlspecialchars(Lang::t('nav.admin')) ?></a>
