@@ -16,3 +16,6 @@ Thumbs.db
 
 ##ignorer fichier config database
 config/database.ini
+
+##ignorer fichier config mailpit
+config/mail.ini

@@ -192,6 +192,11 @@ return [
     'profil.bouton'       => 'Enregistrer',
     'profil.modifie'      => 'Profil mis à jour.',
 
+    // E-mails
+    'email.bienvenue_sujet' => 'Bienvenue sur GroupTrip',
+    'email.bienvenue_html'  => '<p>Bonjour {prenom},</p><p>Votre compte GroupTrip est créé. Vous pouvez maintenant organiser votre premier voyage de groupe.</p><p>À bientôt,<br>L\'équipe GroupTrip</p>',
+    'email.bienvenue_texte' => "Bonjour {prenom},\n\nVotre compte GroupTrip est créé. Vous pouvez maintenant organiser votre premier voyage de groupe.\n\nÀ bientôt,\nL'équipe GroupTrip",
+
     // Administration : suppression d'une destination
     'admin.col_actions'            => 'Actions',
     'admin.supprimer'              => 'Supprimer',
