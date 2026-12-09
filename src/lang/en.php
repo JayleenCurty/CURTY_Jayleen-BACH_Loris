@@ -191,4 +191,10 @@ return [
     'profil.aide_mdp'     => 'Leave empty to keep your current password.',
     'profil.bouton'       => 'Save',
     'profil.modifie'      => 'Profile updated.',
+
+    // Administration: deleting a destination
+    'admin.col_actions'            => 'Actions',
+    'admin.supprimer'              => 'Delete',
+    'admin.suppression_ok'         => 'The destination has been deleted.',
+    'admin.suppression_impossible' => 'This destination cannot be deleted: flights or hotels are linked to it.',
 ];

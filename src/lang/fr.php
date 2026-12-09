@@ -191,4 +191,10 @@ return [
     'profil.aide_mdp'     => 'Laissez vide pour garder le mot de passe actuel.',
     'profil.bouton'       => 'Enregistrer',
     'profil.modifie'      => 'Profil mis à jour.',
+
+    // Administration : suppression d'une destination
+    'admin.col_actions'            => 'Actions',
+    'admin.supprimer'              => 'Supprimer',
+    'admin.suppression_ok'         => 'La destination a été supprimée.',
+    'admin.suppression_impossible' => 'Impossible de supprimer cette destination : des vols ou des hôtels y sont liés.',
 ];
