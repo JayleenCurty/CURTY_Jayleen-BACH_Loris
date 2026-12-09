@@ -191,4 +191,10 @@ return [
     'profil.aide_mdp'     => 'Leave empty to keep your current password.',
     'profil.bouton'       => 'Save',
     'profil.modifie'      => 'Profile updated.',
+
+    // E-mails
+    'email.bienvenue_sujet' => 'Welcome to GroupTrip',
+    'email.bienvenue_html'  => '<p>Hello {prenom},</p><p>Your GroupTrip account has been created. You can now plan your first group trip.</p><p>See you soon,<br>The GroupTrip team</p>',
+    'email.bienvenue_texte' => "Hello {prenom},\n\nYour GroupTrip account has been created. You can now plan your first group trip.\n\nSee you soon,\nThe GroupTrip team",
+
 ];

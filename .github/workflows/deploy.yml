@@ -30,3 +30,4 @@ jobs:
             compose.yaml
             README.md
             config/database.ini
+            config/mail.ini

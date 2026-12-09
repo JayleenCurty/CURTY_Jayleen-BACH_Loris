@@ -71,6 +71,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (count($erreurs) === 0) {
         $utilisateursManager->addUtilisateur($utilisateur);
 
+        // 4. E-mail de bienvenue, dans la langue du site.
+        // Si l'envoi échoue (serveur mail en panne...), le compte est quand même créé :
+        // on ne bloque pas l'inscription pour un e-mail.
+        try {
+            $mailer = new Mailer();
+            $mailer->envoyer(
+                $utilisateur->getEmail(),
+                $utilisateur->getPrenom() . ' ' . $utilisateur->getNom(),
+                Lang::t('email.bienvenue_sujet'),
+                // htmlspecialchars : le prénom est une saisie de l'utilisateur, il ne doit pas injecter de HTML dans l'e-mail
+                Lang::t('email.bienvenue_html', ['prenom' => htmlspecialchars($utilisateur->getPrenom())]),
+                Lang::t('email.bienvenue_texte', ['prenom' => $utilisateur->getPrenom()])
+            );
+        } catch (Exception $e) {
+            // Rien à faire : l'inscription a réussi, seul l'e-mail n'est pas parti
+        }
+
         header('Location: connexion.php?inscription=ok');
         exit;
     }
