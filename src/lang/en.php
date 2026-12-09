@@ -197,4 +197,9 @@ return [
     'email.bienvenue_html'  => '<p>Hello {prenom},</p><p>Your GroupTrip account has been created. You can now plan your first group trip.</p><p>See you soon,<br>The GroupTrip team</p>',
     'email.bienvenue_texte' => "Hello {prenom},\n\nYour GroupTrip account has been created. You can now plan your first group trip.\n\nSee you soon,\nThe GroupTrip team",
 
+    // Administration: deleting a destination
+    'admin.col_actions'            => 'Actions',
+    'admin.supprimer'              => 'Delete',
+    'admin.suppression_ok'         => 'The destination has been deleted.',
+    'admin.suppression_impossible' => 'This destination cannot be deleted: flights or hotels are linked to it.',
 ];

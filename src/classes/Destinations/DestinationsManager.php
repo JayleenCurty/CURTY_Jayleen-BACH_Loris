@@ -75,6 +75,34 @@ class DestinationsManager implements ComptableInterface {
         return (int) $this->database->getPdo()->lastInsertId();
     }
 
+    // Supprime une destination, seulement si aucun vol ni hôtel n'y est lié.
+    // Retourne true si elle a été supprimée, false sinon (utilisée ou introuvable).
+    // On ne supprime jamais les vols et hôtels liés : ils peuvent être choisis dans des voyages.
+    public function removeDestination(int $id): bool {
+        $pdo = $this->database->getPdo();
+
+        // 1. Compter les vols et les hôtels qui utilisent cette destination
+        $sql = 'SELECT (SELECT COUNT(*) FROM vol WHERE id_destination = :id_vol)
+                     + (SELECT COUNT(*) FROM hotel WHERE id_destination = :id_hotel)';
+
+        $stmt = $pdo->prepare($sql);
+        $stmt->bindValue(':id_vol', $id, PDO::PARAM_INT);
+        $stmt->bindValue(':id_hotel', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        if ((int) $stmt->fetchColumn() > 0) {
+            return false;
+        }
+
+        // 2. Aucun lien : on peut supprimer
+        $stmt = $pdo->prepare('DELETE FROM destination WHERE id = :id');
+        $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        // rowCount() = nombre de lignes supprimées (0 si l'id n'existait pas)
+        return $stmt->rowCount() > 0;
+    }
+
     // Transforme une ligne de la base en objet Destination
     private function creerDestination(array $ligne): Destination {
         $destination = new Destination();

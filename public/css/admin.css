@@ -87,3 +87,28 @@
 		overflow-x: auto;
 	}
 }
+
+/* Message d'erreur (suppression impossible) */
+.erreur-globale {
+	padding: 0.7rem 0.9rem;
+	border-radius: 8px;
+	margin-bottom: 1.25rem;
+	background: #fdecea;
+	color: #b42318;
+}
+
+/* Bouton Supprimer dans le tableau des destinations */
+.btn-supprimer {
+	padding: 0.35rem 0.8rem;
+	border: 1.5px solid #b42318;
+	border-radius: 999px;
+	background: transparent;
+	color: #b42318;
+	font: inherit;
+	cursor: pointer;
+}
+
+.btn-supprimer:hover {
+	background: #b42318;
+	color: #fff;
+}
