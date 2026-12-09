@@ -14,12 +14,27 @@ $volsManager         = new VolsManager();
 $hotelsManager       = new HotelsManager();
 $utilisateursManager = new UtilisateursManager();
 
+// Suppression d'une destination : uniquement par le formulaire (POST), jamais par un simple lien
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $idDestination = (int) ($_POST['destination'] ?? 0);
+
+    // removeDestination refuse si des vols ou des hôtels utilisent la destination
+    $supprimee = $destinationsManager->removeDestination($idDestination);
+
+    // On recharge la page en GET avec le résultat (évite un double envoi si on actualise)
+    header('Location: admin.php?suppression=' . ($supprimee ? 'ok' : 'impossible'));
+    exit;
+}
+
 // Données affichées sur la page
 $destinations = $destinationsManager->getToutesDestinations();
 $utilisateurs = $utilisateursManager->getUtilisateursAvecNombreVoyages();
 
 // Message après l'ajout d'une destination (admin-destination-creer.php redirige vers admin.php?ajout=ok)
 $ajoutReussi = ($_GET['ajout'] ?? '') === 'ok';
+
+// Résultat d'une suppression : 'ok', 'impossible' ou '' (aucune)
+$suppression = $_GET['suppression'] ?? '';
 
 $titrePage = Lang::t('admin.titre_page');
 $cssPage   = 'admin';
@@ -31,6 +46,12 @@ require __DIR__ . '/../src/partials/header.php';
 
     <?php if ($ajoutReussi): ?>
         <p class="succes"><?= htmlspecialchars(Lang::t('admin.ajout_ok')) ?></p>
+    <?php endif; ?>
+
+    <?php if ($suppression === 'ok'): ?>
+        <p class="succes"><?= htmlspecialchars(Lang::t('admin.suppression_ok')) ?></p>
+    <?php elseif ($suppression === 'impossible'): ?>
+        <p class="erreur-globale"><?= htmlspecialchars(Lang::t('admin.suppression_impossible')) ?></p>
     <?php endif; ?>
 
     <!-- 1. Les chiffres du catalogue -->
@@ -54,6 +75,7 @@ require __DIR__ . '/../src/partials/header.php';
                     <th><?= htmlspecialchars(Lang::t('admin.col_pays')) ?></th>
                     <th><?= htmlspecialchars(Lang::t('admin.col_code')) ?></th>
                     <th><?= htmlspecialchars(Lang::t('admin.col_type')) ?></th>
+                    <th><?= htmlspecialchars(Lang::t('admin.col_actions')) ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -63,6 +85,13 @@ require __DIR__ . '/../src/partials/header.php';
                         <td><?= htmlspecialchars(Lang::choisir($destination->getPays(), $destination->getPaysEn())) ?></td>
                         <td><?= htmlspecialchars($destination->getCodeAeroport()) ?></td>
                         <td><?= htmlspecialchars(ucfirst(Lang::t('type_destination.' . $destination->getTypeDestination()))) ?></td>
+                        <td>
+                            <!-- Petit formulaire par ligne : la suppression passe en POST -->
+                            <form method="post" action="<?= htmlspecialchars('admin.php') ?>">
+                                <input type="hidden" name="destination" value="<?= htmlspecialchars((string) $destination->getId()) ?>" />
+                                <button type="submit" class="btn-supprimer"><?= htmlspecialchars(Lang::t('admin.supprimer')) ?></button>
+                            </form>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
