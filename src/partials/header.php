@@ -26,15 +26,15 @@ $langue              = Lang::code();
         <nav>
             <?php if ($utilisateurConnecte !== null): ?>
                 <a href="mes-voyages.php"><?= htmlspecialchars(Lang::t('nav.mes_voyages')) ?></a>
-                <a href="profil.php" class="avatar" title="<?= htmlspecialchars(Lang::t('nav.profil')) ?>">
-                    <?= htmlspecialchars(mb_strtoupper(mb_substr($utilisateurConnecte['prenom'], 0, 1))) ?>
-                </a>
 
                 <?php if ($utilisateurConnecte['role'] === 'admin'): ?>
                     <a href="admin.php"><?= htmlspecialchars(Lang::t('nav.admin')) ?></a>
                 <?php endif; ?>
 
                 <a href="deconnexion.php"><?= htmlspecialchars(Lang::t('nav.deconnexion')) ?></a>
+                <a href="profil.php" class="avatar" title="<?= htmlspecialchars(Lang::t('nav.profil')) ?>">
+                    <?= htmlspecialchars(mb_strtoupper(mb_substr($utilisateurConnecte['prenom'], 0, 1))) ?>
+                </a>
             <?php else: ?>
                 <a href="connexion.php"><?= htmlspecialchars(Lang::t('nav.connexion')) ?></a>
                 <a href="inscription.php"><?= htmlspecialchars(Lang::t('nav.inscription')) ?></a>
