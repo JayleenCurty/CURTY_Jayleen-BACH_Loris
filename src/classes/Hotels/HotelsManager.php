@@ -5,6 +5,8 @@ namespace Hotels;
 use ComptableInterface;
 use Database;
 use PDO;
+use Vols\Vol;
+use Voyages\Voyage;
 
 // Regroupe toutes les requêtes SQL sur la table hotel.
 class HotelsManager implements ComptableInterface {
@@ -28,6 +30,36 @@ class HotelsManager implements ComptableInterface {
         $ligne = $stmt->fetch();
 
         return $ligne === false ? null : $this->creerHotel($ligne);
+    }
+
+    // Les hôtels qui conviennent, une fois le vol choisi, du moins cher au plus cher :
+    // - dans la ville où arrive le vol ;
+    // - assez de place pour tout le groupe ;
+    // - le prix des nuits (prix par nuit × nombre de nuits) tient dans ce qui reste
+    //   du budget par personne une fois le vol payé.
+    public function getHotelsCompatibles(Voyage $voyage, Vol $vol): array {
+        $budgetRestant = $voyage->getBudgetPersonne() - $vol->getPrixPersonne();
+
+        $sql = 'SELECT *
+                FROM hotel
+                WHERE id_destination = :id_destination
+                  AND capacite >= :nbr_personne
+                  AND prix_nuit * :nuits <= :budget_restant
+                ORDER BY prix_nuit';
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':id_destination', $vol->getIdDestination(), PDO::PARAM_INT);
+        $stmt->bindValue(':nbr_personne', $voyage->getNbrPersonne(), PDO::PARAM_INT);
+        $stmt->bindValue(':nuits', $vol->getNombreNuits(), PDO::PARAM_INT);
+        $stmt->bindValue(':budget_restant', $budgetRestant);
+        $stmt->execute();
+
+        $hotels = [];
+        foreach ($stmt->fetchAll() as $ligne) {
+            $hotels[] = $this->creerHotel($ligne);
+        }
+
+        return $hotels;
     }
 
     // Transforme une ligne de la base en objet Hotel

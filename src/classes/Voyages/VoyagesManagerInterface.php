@@ -19,4 +19,9 @@ interface VoyagesManagerInterface {
 
     // Supprime un voyage (et ses tâches) de cet utilisateur
     public function removeVoyage(int $idVoyage, int $idUtilisateur): bool;
+
+    // Choix du vol puis de l'hôtel (page propositions), et retour en arrière
+    public function choisirVol(int $idVoyage, int $idUtilisateur, int $idVol): void;
+    public function choisirHotel(int $idVoyage, int $idUtilisateur, int $idHotel): void;
+    public function annulerChoix(int $idVoyage, int $idUtilisateur): void;
 }

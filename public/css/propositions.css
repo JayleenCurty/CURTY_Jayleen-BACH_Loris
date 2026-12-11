@@ -1,0 +1,159 @@
+/* Page Propositions : les vols puis les hôtels, en billets comme sur Mes voyages */
+
+.retour {
+	margin: 1.5rem 0 0.5rem;
+	color: var(--gris);
+}
+
+.page h1 {
+	font-size: 2rem;
+}
+
+.rappel,
+.infos {
+	color: var(--gris);
+	font-size: 0.9rem;
+}
+
+/* Les 3 étapes en haut de la page */
+.etapes {
+	display: flex;
+	gap: 0.5rem;
+	list-style: none;
+	margin: 1.5rem 0 2rem;
+	counter-reset: etape;
+}
+
+.etapes li {
+	counter-increment: etape;
+	padding: 0.4rem 0.9rem;
+	border-radius: 999px;
+	border: 1.5px solid var(--trait);
+	color: var(--gris);
+	font-size: 0.9rem;
+}
+
+.etapes li::before {
+	content: counter(etape) ". ";
+}
+
+.etapes li.active {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: #fff;
+	font-weight: 700;
+}
+
+.etapes li.faite {
+	border-color: var(--texte);
+	color: var(--texte);
+}
+
+.page h2 {
+	font-size: 1.35rem;
+	margin-bottom: 0.75rem;
+}
+
+.vide {
+	color: var(--gris);
+	padding: 1.5rem 0;
+	text-align: center;
+}
+
+.liste-propositions {
+	display: grid;
+	gap: 1rem;
+	margin: 1rem 0 2rem;
+}
+
+/* Une proposition : infos à gauche, prix et bouton à droite */
+.proposition {
+	display: grid;
+	grid-template-columns: 1fr 220px;
+	background: var(--carte);
+	border: 1.5px solid var(--texte);
+	border-radius: 14px;
+}
+
+.proposition > div:first-child {
+	padding: 1.25rem 1.5rem;
+	border-right: 2px dashed var(--trait);
+}
+
+.proposition h3 {
+	font-size: 1.2rem;
+	margin: 0.2rem 0 0.4rem;
+}
+
+.trajet {
+	font-family: ui-monospace, Menlo, Consolas, monospace;
+	font-weight: 700;
+}
+
+.trajet span,
+.etoiles {
+	color: var(--accent);
+}
+
+.choix {
+	padding: 1.25rem;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	gap: 0.3rem;
+}
+
+.prix {
+	font-size: 1.5rem;
+	font-weight: 700;
+}
+
+.choix form {
+	margin-top: 0.5rem;
+}
+
+/* Rappel du vol choisi */
+.choix-fait {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 1rem;
+	padding: 1rem 1.25rem;
+	margin-bottom: 2rem;
+	border-radius: 10px;
+	background: var(--carte);
+	border: 1.5px dashed var(--texte);
+}
+
+/* Bouton qui ressemble à un lien */
+.lien {
+	background: none;
+	border: none;
+	color: var(--accent);
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+.termine {
+	text-align: center;
+	padding: 2rem 0;
+}
+
+.termine p {
+	margin-top: 1rem;
+}
+
+/* Sur téléphone : le prix passe sous les infos */
+@media (max-width: 700px) {
+	.proposition {
+		grid-template-columns: 1fr;
+	}
+
+	.proposition > div:first-child {
+		border-right: none;
+		border-bottom: 2px dashed var(--trait);
+	}
+}

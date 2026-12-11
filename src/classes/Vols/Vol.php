@@ -79,4 +79,13 @@ class Vol {
     public function setIdDestination(int $idDestination): void {
         $this->idDestination = $idDestination;
     }
+
+    // Nombre de nuits sur place entre l'aller et le retour.
+    // On ne garde que les dates (setTime à minuit) : 14.05 à 07h10 → 17.05 à 20h30 = 3 nuits.
+    public function getNombreNuits(): int {
+        $aller  = (clone $this->dateAller)->setTime(0, 0);
+        $retour = (clone $this->dateRetour)->setTime(0, 0);
+
+        return $aller->diff($retour)->days;
+    }
 }
