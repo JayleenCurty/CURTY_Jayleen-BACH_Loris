@@ -124,6 +124,44 @@ class VoyagesManager implements VoyagesManagerInterface {
         return true;
     }
 
+    // Enregistre le vol choisi. L'hôtel est remis à zéro : il dépend de la ville du vol.
+    public function choisirVol(int $idVoyage, int $idUtilisateur, int $idVol): void {
+        $sql = "UPDATE voyage
+                SET id_vol = :id_vol, id_hotel = NULL, statut = 'vol_choisi'
+                WHERE id = :id AND id_utilisateur = :id_utilisateur";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':id_vol', $idVol, \PDO::PARAM_INT);
+        $stmt->bindValue(':id', $idVoyage, \PDO::PARAM_INT);
+        $stmt->bindValue(':id_utilisateur', $idUtilisateur, \PDO::PARAM_INT);
+        $stmt->execute();
+    }
+
+    // Enregistre l'hôtel choisi : le voyage est alors complet
+    public function choisirHotel(int $idVoyage, int $idUtilisateur, int $idHotel): void {
+        $sql = "UPDATE voyage
+                SET id_hotel = :id_hotel, statut = 'pret'
+                WHERE id = :id AND id_utilisateur = :id_utilisateur";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':id_hotel', $idHotel, \PDO::PARAM_INT);
+        $stmt->bindValue(':id', $idVoyage, \PDO::PARAM_INT);
+        $stmt->bindValue(':id_utilisateur', $idUtilisateur, \PDO::PARAM_INT);
+        $stmt->execute();
+    }
+
+    // Annule le vol et l'hôtel choisis : le voyage repasse en préparation
+    public function annulerChoix(int $idVoyage, int $idUtilisateur): void {
+        $sql = "UPDATE voyage
+                SET id_vol = NULL, id_hotel = NULL, statut = 'en_preparation'
+                WHERE id = :id AND id_utilisateur = :id_utilisateur";
+
+        $stmt = $this->database->getPdo()->prepare($sql);
+        $stmt->bindValue(':id', $idVoyage, \PDO::PARAM_INT);
+        $stmt->bindValue(':id_utilisateur', $idUtilisateur, \PDO::PARAM_INT);
+        $stmt->execute();
+    }
+
     // Lie les critères communs à l'INSERT et à l'UPDATE
     private function lierCriteres(\PDOStatement $stmt, Voyage $voyage): void {
         $stmt->bindValue(':nom', $voyage->getNom());
