@@ -92,6 +92,26 @@ function villeDuVol(DestinationsManager $destinationsManager, Vols\Vol $vol): st
     return Lang::choisir($destination->getVille(), $destination->getVilleEn());
 }
 
+// Écart en jours entre la date choisie et la date du vol : -2 = 2 jours plus tôt, +1 = 1 jour plus tard
+function ecartJours(DateTime $dateChoisie, DateTime $dateVol): int {
+    $choisie = (clone $dateChoisie)->setTime(0, 0);
+    $vol     = (clone $dateVol)->setTime(0, 0);
+    $ecart   = $choisie->diff($vol);
+
+    return $ecart->invert === 1 ? -$ecart->days : $ecart->days;
+}
+
+// Texte de l'écart, par exemple « Départ 2 j plus tôt ». Rien si la date est exacte.
+function texteEcart(string $cle, int $ecart): string {
+    if ($ecart === 0) {
+        return '';
+    }
+
+    $sens = $ecart < 0 ? 'avant' : 'apres';
+
+    return Lang::t('propositions.' . $cle . '_' . $sens, ['nombre' => abs($ecart)]);
+}
+
 // Montant affiché avec l'apostrophe suisse : 1'250
 function chf(float $montant): string {
     return number_format($montant, 0, '.', "'");
@@ -143,6 +163,16 @@ require __DIR__ . '/../src/partials/header.php';
                                 · <?= htmlspecialchars(Lang::t('propositions.nuits', ['nombre' => $vol->getNombreNuits()])) ?>
                                 · <?= htmlspecialchars(Lang::t('propositions.places', ['nombre' => $vol->getPlacesDisponibles()])) ?>
                             </p>
+                            <?php
+                            // Le vol ne tombe pas forcément pile sur les dates choisies (marge de ± 2 jours)
+                            $ecartAller  = texteEcart('depart', ecartJours($voyage->getDateAller(), $vol->getDateAller()));
+                            $ecartRetour = texteEcart('retour', ecartJours($voyage->getDateRetour(), $vol->getDateRetour()));
+                            ?>
+                            <?php if ($ecartAller !== '' || $ecartRetour !== ''): ?>
+                                <p class="ecart">
+                                    <?= htmlspecialchars(trim($ecartAller . ($ecartAller !== '' && $ecartRetour !== '' ? ' · ' : '') . $ecartRetour)) ?>
+                                </p>
+                            <?php endif; ?>
                         </div>
 
                         <div class="choix">
