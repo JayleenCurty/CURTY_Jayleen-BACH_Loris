@@ -228,4 +228,11 @@ return [
     'propositions.titre_termine'       => 'Votre voyage est prêt !',
     'propositions.texte_termine'       => "Le vol et l'hôtel sont choisis.",
 
+    'voyage.err_duree_max'             => 'Un voyage dure au maximum {nombre} nuits.',
+    'voyage.aide_duree'                => '{nombre} nuits maximum.',
+    'propositions.depart_avant'        => 'Départ {nombre} j plus tôt',
+    'propositions.depart_apres'        => 'Départ {nombre} j plus tard',
+    'propositions.retour_avant'        => 'Retour {nombre} j plus tôt',
+    'propositions.retour_apres'        => 'Retour {nombre} j plus tard',
+
 ];

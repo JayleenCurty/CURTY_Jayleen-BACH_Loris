@@ -10,6 +10,12 @@ use Voyages\Voyage;
 
 // Regroupe toutes les requêtes SQL sur la table vol.
 class VolsManager implements ComptableInterface {
+    // Marge autour des dates choisies : on propose aussi les vols 2 jours avant ou après
+    const MARGE_JOURS = 2;
+
+    // Nombre maximal de vols affichés (les moins chers)
+    const NOMBRE_MAX = 20;
+
     private Database $database;
 
     public function __construct() {
@@ -34,24 +40,36 @@ class VolsManager implements ComptableInterface {
 
     // Les vols qui conviennent à un voyage, du moins cher au plus cher :
     // - destination du type choisi (plage, ville...) ;
-    // - le vol part le jour du départ ou après, et revient le jour du retour ou avant ;
+    // - aller à ± 2 jours de la date de départ, retour à ± 2 jours de la date de retour ;
     // - assez de places pour tout le groupe ;
     // - le prix du vol seul ne dépasse pas le budget par personne.
     public function getVolsCompatibles(Voyage $voyage): array {
+        // Les 4 bornes sont calculées en PHP : "3 juillet" devient "du 1er au 5 juillet".
+        // clone : modify() changerait sinon les dates du voyage lui-même
+        $marge = self::MARGE_JOURS . ' days';
+        $allerMin  = (clone $voyage->getDateAller())->modify('-' . $marge)->format('Y-m-d');
+        $allerMax  = (clone $voyage->getDateAller())->modify('+' . $marge)->format('Y-m-d');
+        $retourMin = (clone $voyage->getDateRetour())->modify('-' . $marge)->format('Y-m-d');
+        $retourMax = (clone $voyage->getDateRetour())->modify('+' . $marge)->format('Y-m-d');
+
         $sql = 'SELECT vol.*
                 FROM vol
                 JOIN destination ON destination.id = vol.id_destination
                 WHERE destination.type_destination = :type_destination
-                  AND DATE(vol.date_aller) >= :date_aller
-                  AND DATE(vol.date_retour) <= :date_retour
+                  AND DATE(vol.date_aller) BETWEEN :aller_min AND :aller_max
+                  AND DATE(vol.date_retour) BETWEEN :retour_min AND :retour_max
+                  AND DATE(vol.date_aller) >= CURDATE()
                   AND vol.places_disponibles >= :nbr_personne
                   AND vol.prix_personne <= :budget
-                ORDER BY vol.prix_personne';
+                ORDER BY vol.prix_personne
+                LIMIT ' . self::NOMBRE_MAX;
 
         $stmt = $this->database->getPdo()->prepare($sql);
         $stmt->bindValue(':type_destination', $voyage->getTypeDestination());
-        $stmt->bindValue(':date_aller', $voyage->getDateAller()->format('Y-m-d'));
-        $stmt->bindValue(':date_retour', $voyage->getDateRetour()->format('Y-m-d'));
+        $stmt->bindValue(':aller_min', $allerMin);
+        $stmt->bindValue(':aller_max', $allerMax);
+        $stmt->bindValue(':retour_min', $retourMin);
+        $stmt->bindValue(':retour_max', $retourMax);
         $stmt->bindValue(':nbr_personne', $voyage->getNbrPersonne(), PDO::PARAM_INT);
         $stmt->bindValue(':budget', $voyage->getBudgetPersonne());
         $stmt->execute();

@@ -227,4 +227,12 @@ return [
     'propositions.total_voyage'        => 'Total flight + hotel: {montant} CHF per person',
     'propositions.titre_termine'       => 'Your trip is ready!',
     'propositions.texte_termine'       => 'The flight and the hotel are chosen.',
+
+    'voyage.err_duree_max'             => 'A trip lasts {nombre} nights at most.',
+    'voyage.aide_duree'                => '{nombre} nights maximum.',
+    'propositions.depart_avant'        => 'Leaves {nombre} d earlier',
+    'propositions.depart_apres'        => 'Leaves {nombre} d later',
+    'propositions.retour_avant'        => 'Returns {nombre} d earlier',
+    'propositions.retour_apres'        => 'Returns {nombre} d later',
+
 ];

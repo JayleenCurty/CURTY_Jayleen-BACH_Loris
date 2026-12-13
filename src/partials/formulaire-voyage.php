@@ -97,6 +97,7 @@ $texteBouton      = $texteBouton ?? '';
             <label for="date_retour"><?= htmlspecialchars(Lang::t('voyage.date_retour')) ?></label>
             <input type="date" id="date_retour" name="date_retour" required min="<?= htmlspecialchars(date('Y-m-d')) ?>"
                 value="<?= htmlspecialchars(($saisie['date_retour'] ?? '')) ?>" />
+            <p class="aide"><?= htmlspecialchars(Lang::t('voyage.aide_duree', ['nombre' => Voyage::NUITS_MAX])) ?></p>
             <?php if (isset($erreurs['date_retour'])): ?>
                 <p class="erreur"><?= htmlspecialchars($erreurs['date_retour']) ?></p>
             <?php endif; ?>
