@@ -1,0 +1,80 @@
+/* Page Récapitulatif : le voyage complet en 4 blocs */
+
+.retour {
+	margin: 1.5rem 0 0.5rem;
+	color: var(--gris);
+}
+
+.page h1 {
+	font-size: 2rem;
+}
+
+.rappel,
+.infos {
+	color: var(--gris);
+	font-size: 0.9rem;
+}
+
+/* 2 colonnes sur ordinateur, 1 sur téléphone */
+.grille {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 1rem;
+	margin: 1.5rem 0;
+}
+
+.bloc {
+	background: var(--carte);
+	border: 1.5px solid var(--texte);
+	border-radius: 14px;
+	padding: 1.25rem 1.5rem;
+}
+
+.bloc h2 {
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--gris);
+	margin-bottom: 0.5rem;
+}
+
+.grand {
+	font-size: 1.3rem;
+	font-weight: 700;
+	margin-bottom: 0.4rem;
+}
+
+.etoiles {
+	color: var(--accent);
+	font-size: 1rem;
+}
+
+.tableau-prix {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 0.75rem;
+}
+
+.tableau-prix td {
+	padding: 0.35rem 0;
+	border-bottom: 1px dashed var(--trait);
+}
+
+.tableau-prix td:last-child {
+	text-align: right;
+	white-space: nowrap;
+}
+
+.tableau-prix .total td {
+	font-weight: 700;
+}
+
+.actions {
+	margin-bottom: 2rem;
+}
+
+@media (max-width: 700px) {
+	.grille {
+		grid-template-columns: 1fr;
+	}
+}

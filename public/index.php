@@ -47,9 +47,9 @@ require __DIR__ . '/../src/partials/header.php';
 
     <!-- Chiffres -->
     <section class="chiffres">
-        <p><strong><?= $nbDestinations ?></strong> <?= htmlspecialchars(Lang::t('accueil.nb_destinations')) ?></p>
-        <p><strong><?= $nbVols ?></strong> <?= htmlspecialchars(Lang::t('accueil.nb_vols')) ?></p>
-        <p><strong><?= $nbHotels ?></strong> <?= htmlspecialchars(Lang::t('accueil.nb_hotels')) ?></p>
+        <p><strong><?= htmlspecialchars((string) $nbDestinations) ?></strong> <?= htmlspecialchars(Lang::t('accueil.nb_destinations')) ?></p>
+        <p><strong><?= htmlspecialchars(number_format($nbVols, 0, '.', "'")) ?></strong> <?= htmlspecialchars(Lang::t('accueil.nb_vols')) ?></p>
+        <p><strong><?= htmlspecialchars((string) $nbHotels) ?></strong> <?= htmlspecialchars(Lang::t('accueil.nb_hotels')) ?></p>
     </section>
 
     <!-- Comment ça marche -->

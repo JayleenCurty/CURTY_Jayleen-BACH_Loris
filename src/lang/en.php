@@ -227,4 +227,20 @@ return [
     'propositions.total_voyage'        => 'Total flight + hotel: {montant} CHF per person',
     'propositions.titre_termine'       => 'Your trip is ready!',
     'propositions.texte_termine'       => 'The flight and the hotel are chosen.',
+
+    // Summary
+    'recapitulatif.titre_page'     => 'Summary',
+    'recapitulatif.destination'    => 'Destination',
+    'recapitulatif.vol'            => 'Flight',
+    'recapitulatif.aller'          => 'Outbound',
+    'recapitulatif.retour'         => 'Return',
+    'recapitulatif.hotel'          => 'Hotel',
+    'recapitulatif.prix'           => 'Price',
+    'recapitulatif.prix_vol'       => 'Return flight, per person',
+    'recapitulatif.prix_hotel'     => 'Hotel ({nombre} nights), per person',
+    'recapitulatif.total_personne' => 'Total per person',
+    'recapitulatif.total_groupe'   => 'Total for the group ({nombre} people)',
+    'recapitulatif.reste_budget'   => '{montant} CHF per person left out of a {budget} CHF budget.',
+    'recapitulatif.modifier_choix' => 'Change the flight or hotel',
+
 ];
