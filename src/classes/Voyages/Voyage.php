@@ -17,6 +17,9 @@ class Voyage {
     const PERSONNES_MAX = 30;
     const BUDGET_MAX    = 100000;
 
+    // Durée maximale d'un voyage : les vols du catalogue vont jusqu'à 14 nuits (+ la marge de ± 2 jours)
+    const NUITS_MAX     = 14;
+
     // Propriétés privées pour assurer l'encapsulation
     private ?int $id = null;
     private string $nom = '';
@@ -131,6 +134,10 @@ class Voyage {
     public function setDateRetour(DateTime $dateRetour): void {
         if ($this->dateAller !== null && $dateRetour <= $this->dateAller) {
             throw new InvalidArgumentException(Lang::t('voyage.err_date_ordre'));
+        }
+        // Pas plus de 14 nuits entre l'aller et le retour
+        if ($this->dateAller !== null && $this->dateAller->diff($dateRetour)->days > self::NUITS_MAX) {
+            throw new InvalidArgumentException(Lang::t('voyage.err_duree_max', ['nombre' => self::NUITS_MAX]));
         }
 
         $this->dateRetour = $dateRetour;

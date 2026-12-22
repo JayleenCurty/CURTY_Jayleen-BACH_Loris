@@ -242,5 +242,11 @@ return [
     'recapitulatif.total_groupe'   => 'Total pour le groupe ({nombre} personnes)',
     'recapitulatif.reste_budget'   => 'Il reste {montant} CHF par personne sur un budget de {budget} CHF.',
     'recapitulatif.modifier_choix' => "Changer le vol ou l'hôtel",
+    'voyage.err_duree_max'             => 'Un voyage dure au maximum {nombre} nuits.',
+    'voyage.aide_duree'                => '{nombre} nuits maximum.',
+    'propositions.depart_avant'        => 'Départ {nombre} j plus tôt',
+    'propositions.depart_apres'        => 'Départ {nombre} j plus tard',
+    'propositions.retour_avant'        => 'Retour {nombre} j plus tôt',
+    'propositions.retour_apres'        => 'Retour {nombre} j plus tard',
 
 ];
