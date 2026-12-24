@@ -37,6 +37,8 @@ checklist des choses à préparer avant le départ.
 ## Fonctionnalités
 
 - Inscription, connexion et déconnexion (mots de passe hachés, sessions).
+- E-mail de bienvenue envoyé à l'inscription (PHPMailer ; Mailpit en local).
+- Page « Mon profil » pour modifier ses informations.
 - Création, modification et suppression d'un voyage avec ses critères.
 - Propositions de combinaisons vol + hôtel au départ de Genève selon le budget,
   les dates et la taille du groupe.
@@ -44,7 +46,9 @@ checklist des choses à préparer avant le départ.
   personne).
 - Checklist avant le départ : ajouter, cocher et supprimer des tâches.
 - Tableau de bord « Mes voyages ».
-- Espace administrateur pour gérer le catalogue (destinations, vols, hôtels).
+- Espace administrateur (rôle `admin`) : chiffres du catalogue, liste des
+  destinations et des utilisateurs, ajout et suppression d'une destination.
+- Site entièrement traduit en français et en anglais (i18n).
 
 Le détail des fonctionnalités principales et optionnelles se trouve dans le
 [cahier des charges](docs/CAHIER_DES_CHARGES_V1.md).
@@ -72,7 +76,9 @@ grouptrip/
 │
 ├── 📁 config/                     # Configuration de l'application (hors de la racine web)
 │   ├── database.example.ini       # Modèle à copier en database.ini (versionné)
-│   └── database.ini               # Identifiants réels de connexion (ignoré par Git)
+│   ├── database.ini               # Identifiants réels de connexion (ignoré par Git)
+│   ├── mail.example.ini           # Modèle à copier en mail.ini (versionné)
+│   └── mail.ini                   # Réglages du serveur d'e-mails (ignoré par Git)
 │
 ├── 📁 docs/                       # Documentation du projet
 │   ├── CAHIER_DES_CHARGES_V1.md
@@ -81,13 +87,18 @@ grouptrip/
 │   │   └── GroupTrip_wireframe_maquette.pdf
 │   └── 📁 schema/                 # Modèles de données
 │       ├── grouptrip-MCD_GroupTrip.drawio.pdf   # Modèle Conceptuel de Données
-│       └── grouptrip-MLD_GroupTrip.drawio.pdf   # Modèle Logique de Données
+│       ├── grouptrip-MLD_GroupTrip.drawio.pdf   # Modèle Logique de Données
+│       └── grouptrip-MPD_GroupTrip.pdf          # Modèle Physique de Données
 │
 ├── 📁 initdb/                     # Scripts SQL de création et de remplissage de la base
 │   ├── 01-schema.sql              # Création des tables (MPD)
 │   ├── 02-catalogue.sql           # Destinations, vols, hôtels (données fictives)
-│   ├── 03-comptes.sql             # Compte administrateur et compte de démo
-│   └── 04-taches.sql              # Tâches de la checklist (table taches)
+│   ├── 03-comptes.sql             # Compte administrateur et compte de démo (à compléter)
+│   ├── 04-taches.sql              # Tâches de la checklist (à compléter)
+│   └── 05-vols-generes.sql.gz     # Vols générés pour toute l'année 2027 (compressé)
+│
+├── 📁 scripts/
+│   └── generer-vols.py            # Génère 05-vols-generes.sql (données fictives)
 │
 ├── 📁 public/                     # Racine web : seul dossier accessible depuis le navigateur
 │   ├── .user.ini                  # Production : erreurs PHP masquées (display_errors = Off)
@@ -95,17 +106,20 @@ grouptrip/
 │   │   ├── reset.css
 │   │   ├── base.css               # Couleurs, header, footer, boutons (toutes les pages)
 │   │   ├── accueil.css
+│   │   ├── admin.css              # Pages administrateur
 │   │   ├── formulaires.css        # Inscription, connexion, créer / modifier / supprimer un voyage
 │   │   ├── mes-voyages.css
 │   │   ├── propositions.css
 │   │   └── recapitulatif.css
 │   ├── 📁 images/
 │   │   └── 📁 destinations/       # Une photo par destination
-│   ├── 📁 admin/                  # (à venir) Pages réservées au rôle administrateur
 │   ├── index.php                  # Accueil (public)
 │   ├── inscription.php            # Création de compte (public)
 │   ├── connexion.php              # Connexion (public)
 │   ├── deconnexion.php
+│   ├── profil.php                 # Modifier ses informations
+│   ├── admin.php                  # Espace administrateur (rôle admin)
+│   ├── admin-destination-creer.php # Ajouter une destination (rôle admin)
 │   ├── mes-voyages.php            # Tableau de bord : liste des voyages
 │   ├── voyage-creer.php           # Étape 1 : critères du voyage
 │   ├── voyage-modifier.php
@@ -122,6 +136,8 @@ grouptrip/
 │   │   ├── Database.php           # Connexion PDO à partir de config/database.ini
 │   │   ├── Auth.php               # Session : connexion, déconnexion, pages privées
 │   │   ├── Lang.php               # Traductions FR / EN (i18n)
+│   │   ├── Mailer.php             # Envoi d'e-mails à partir de config/mail.ini
+│   │   ├── 📁 PHPMailer/          # Bibliothèque PHPMailer (code externe)
 │   │   ├── ComptableInterface.php # Contrat compter() : Destinations, Vols, Hotels Managers
 │   │   │
 │   │   │   # Une entité + un Manager par table du MCD
@@ -154,7 +170,7 @@ grouptrip/
 │       ├── footer.php
 │       └── formulaire-voyage.php  # Formulaire commun à voyage-creer et voyage-modifier
 │
-├── .gitignore                     # Fichiers exclus de Git (dont config/database.ini)
+├── .gitignore                     # Fichiers exclus de Git (dont database.ini et mail.ini)
 ├── compose.yaml                   # Services locaux : Apache/PHP, MariaDB, phpMyAdmin, Mailpit
 ├── JUSTIFICATION_IA.MD            # Justification de notre utilisation de l'IA
 └── README.md                      # Ce fichier
@@ -218,7 +234,10 @@ Le code suit le modèle vu en cours (exemple « Tools ») :
 
    ```bash
    cp config/database.example.ini config/database.ini
+   cp config/mail.example.ini config/mail.ini
    ```
+
+   Les deux modèles sont déjà réglés pour Docker : rien à modifier.
 
 4. **Démarrer les services Docker** :
 
@@ -227,7 +246,7 @@ Le code suit le modèle vu en cours (exemple « Tools ») :
    ```
 
    Au premier démarrage, MariaDB exécute automatiquement les scripts du dossier
-   `initdb/` dans l'ordre (01 → 04) : les tables sont créées et remplies avec
+   `initdb/` dans l'ordre (01 → 05) : les tables sont créées et remplies avec
    les données de test.
 
 5. **Ouvrir l'application** :
@@ -260,7 +279,7 @@ docker compose down
 
 Les informations de connexion à la base de données ne sont pas écrites dans le
 code : elles proviennent du fichier de configuration **`config/database.ini`**,
-lu par `src/database.php`.
+lu par la classe `Database` (`src/classes/Database.php`).
 
 ```ini
 host = "..."
@@ -283,6 +302,21 @@ Chaque environnement possède son propre `database.ini` :
 
 Le même code fonctionne ainsi partout : seul le contenu de `database.ini`
 change.
+
+### Configuration des e-mails
+
+Les e-mails (bienvenue à l'inscription) sont envoyés par la classe `Mailer`, qui
+lit **`config/mail.ini`**. Ce fichier est lui aussi ignoré par Git (il peut
+contenir un mot de passe) ; seul le modèle `config/mail.example.ini` est
+versionné.
+
+| Environnement           | Serveur d'e-mails                                                      |
+| ----------------------- | ---------------------------------------------------------------------- |
+| Local (Docker)          | Mailpit (`host = "mailpit"`, port 1025) : les e-mails restent en local |
+| Production (Infomaniak) | `mail.infomaniak.com`, port 465, avec une adresse créée sur Infomaniak |
+
+Si l'envoi échoue, l'inscription est quand même enregistrée : seul l'e-mail
+n'est pas envoyé.
 
 ## Déploiement en production
 
@@ -307,8 +341,8 @@ ils restent lisibles par PHP, mais inaccessibles depuis le navigateur. Par
 exemple, l'adresse `https://grouptrip.lorisbach.ch/config/database.ini` renvoie
 une erreur 404.
 
-Le site est servi en **HTTPS** grâce à un certificat Let's Encrypt, avec une
-redirection automatique de HTTP vers HTTPS définie dans `public/.htaccess`.
+Le site est servi en **HTTPS** grâce à un certificat Let's Encrypt activé dans
+le Manager Infomaniak.
 
 ### 2. Envoi des fichiers sur le serveur
 
@@ -331,7 +365,8 @@ Le workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) :
 
 **Fichiers exclus du déploiement**, car ils ne servent qu'au développement :
 `.devcontainer/`, `.vscode/`, `.github/`, `docs/`, `initdb/`, `compose.yaml` et
-`README.md`.
+`README.md`. Les fichiers `config/database.ini` et `config/mail.ini` sont aussi
+exclus, pour ne jamais écraser ceux du serveur.
 
 Le suivi des déploiements se fait dans l'onglet
 [Actions](https://github.com/JayleenCurty/CURTY_Jayleen-BACH_Loris/actions) du
@@ -340,7 +375,7 @@ dépôt.
 > **Règle de l'équipe :** seul du code fonctionnel est mergé sur `main`, puisque
 > chaque merge met le site en ligne à jour.
 
-### 3. Création de `config/database.ini` sur le serveur
+### 3. Création des fichiers de configuration sur le serveur
 
 `database.ini` n'étant pas versionné, il n'est jamais envoyé par GitHub Actions.
 Il a été créé **une seule fois, à la main**, directement sur le serveur :
@@ -358,8 +393,12 @@ Il a été créé **une seule fois, à la main**, directement sur le serveur :
    password = "<mot de passe de la base Infomaniak>"
    ```
 
-Comme il n'existe pas dans le dépôt, ce fichier n'est jamais écrasé ni supprimé
-par les déploiements suivants.
+4. Dans le même dossier, créer `mail.ini` à partir de la partie « Production »
+   de `config/mail.example.ini` (serveur `mail.infomaniak.com`, adresse e-mail
+   et mot de passe créés sur Infomaniak).
+
+Comme ils n'existent pas dans le dépôt, ces fichiers ne sont jamais écrasés ni
+supprimés par les déploiements suivants.
 
 ### 4. Import des scripts SQL dans phpMyAdmin (Infomaniak)
 
@@ -376,6 +415,8 @@ phpMyAdmin d'Infomaniak :
    2. `02-catalogue.sql` – destinations, vols et hôtels
    3. `03-comptes.sql` – comptes administrateur et de démonstration
    4. `04-taches.sql` – tâches de la checklist
+   5. `05-vols-generes.sql.gz` – vols de l'année 2027 (phpMyAdmin accepte
+      directement le fichier compressé)
 
 L'ordre est important : les données dépendent des tables, et les tâches
 dépendent des voyages, qui dépendent des comptes.
@@ -444,6 +485,11 @@ Les données venant de la base ou de l'utilisateur sont toujours échappées ave
 
 ### Autres protections
 
+- **Sessions et rôles** : les pages privées appellent `Auth::exigerConnexion()`
+  (redirection vers la connexion) ; les pages d'administration appellent
+  `Auth::exigerAdmin()`, qui renvoie une erreur 403 si la personne connectée n'a
+  pas le rôle `admin`. L'identifiant de session est régénéré à la connexion
+  (`session_regenerate_id`).
 - Mots de passe hachés avec `password_hash()` et vérifiés avec
   `password_verify()`.
 - Chaque requête sur un voyage vérifie qu'il appartient à la personne connectée
@@ -453,8 +499,11 @@ Les données venant de la base ou de l'utilisateur sont toujours échappées ave
 - Les erreurs PHP ne sont pas affichées en production (`public/.user.ini` :
   `display_errors = Off`), pour ne pas révéler de chemins ni de noms de tables.
   Vérifié avec une page de test sur Infomaniak.
-- Les identifiants de la base sont dans `config/database.ini`, hors de `public/`
-  et ignoré par Git.
+- Les identifiants de la base et du serveur d'e-mails sont dans
+  `config/database.ini` et `config/mail.ini`, hors de `public/` et ignorés par
+  Git.
+- Une destination ne peut pas être supprimée si des vols ou des hôtels
+  l'utilisent (vérification dans `DestinationsManager::removeDestination`).
 
 ## Lien maquette Figma
 
