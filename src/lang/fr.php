@@ -249,4 +249,16 @@ return [
     'propositions.retour_avant'        => 'Retour {nombre} j plus tôt',
     'propositions.retour_apres'        => 'Retour {nombre} j plus tard',
 
+    // Tâches
+    'tache.titre_page'   => 'Tâches',
+    'tache.titre'        => 'Checklist du voyage',
+    'tache.nouvelle'     => 'Nouvelle tâche',
+    'tache.exemple'      => 'Ex. Vérifier les passeports',
+    'tache.ajouter'      => 'Ajouter',
+    'tache.aucune'       => "Aucune tâche pour l'instant. Ajoutez la première ci-dessus.",
+    'tache.avancement'   => '{faites} sur {total} tâches faites',
+    'tache.cocher'       => 'Marquer comme faite',
+    'tache.decocher'     => 'Marquer comme à faire',
+    'tache.supprimer'    => 'Supprimer',
+    'mes_voyages.taches' => 'Tâches',
 ];

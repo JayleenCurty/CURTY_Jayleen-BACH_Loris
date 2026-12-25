@@ -249,4 +249,16 @@ return [
     'propositions.retour_avant'        => 'Returns {nombre} d earlier',
     'propositions.retour_apres'        => 'Returns {nombre} d later',
 
+    // Tasks
+    'tache.titre_page'   => 'Tasks',
+    'tache.titre'        => 'Trip checklist',
+    'tache.nouvelle'     => 'New task',
+    'tache.exemple'      => 'E.g. Check the passports',
+    'tache.ajouter'      => 'Add',
+    'tache.aucune'       => 'No task yet. Add the first one above.',
+    'tache.avancement'   => '{faites} of {total} tasks done',
+    'tache.cocher'       => 'Mark as done',
+    'tache.decocher'     => 'Mark as to do',
+    'tache.supprimer'    => 'Delete',
+    'mes_voyages.taches' => 'Tasks',
 ];

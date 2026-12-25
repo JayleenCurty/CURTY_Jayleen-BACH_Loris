@@ -1,0 +1,107 @@
+/* Page Tâches : la checklist d'un voyage */
+
+.retour {
+	margin: 1.5rem 0 0.5rem;
+	color: var(--gris);
+}
+
+.page h1 {
+	font-size: 2rem;
+}
+
+.rappel,
+.avancement,
+.vide {
+	color: var(--gris);
+}
+
+.ajout {
+	margin: 1.5rem 0;
+}
+
+.ajout label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: 0.4rem;
+}
+
+.ligne-ajout {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.ligne-ajout input {
+	flex: 1;
+	padding: 0.6rem 0.8rem;
+	border: 1.5px solid var(--texte);
+	border-radius: 8px;
+	font: inherit;
+}
+
+.erreur {
+	color: #b42318;
+	font-size: 0.9rem;
+	margin-top: 0.3rem;
+}
+
+.vide {
+	padding: 1.5rem 0;
+	text-align: center;
+}
+
+.liste-taches {
+	list-style: none;
+	margin: 0.75rem 0 2rem;
+	background: var(--carte);
+	border: 1.5px solid var(--texte);
+	border-radius: 14px;
+}
+
+.liste-taches li {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.75rem 1.25rem;
+	border-bottom: 1px dashed var(--trait);
+}
+
+.liste-taches li:last-child {
+	border-bottom: none;
+}
+
+.libelle {
+	flex: 1;
+}
+
+/* Tâche faite : barrée et grisée */
+.liste-taches li.faite .libelle {
+	text-decoration: line-through;
+	color: var(--gris);
+}
+
+/* La case à cocher est un bouton (pour envoyer le formulaire) */
+.case {
+	width: 1.5rem;
+	height: 1.5rem;
+	border: 1.5px solid var(--texte);
+	border-radius: 6px;
+	background: #fff;
+	color: #fff;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.liste-taches li.faite .case {
+	background: var(--accent);
+	border-color: var(--accent);
+}
+
+.lien-danger {
+	background: none;
+	border: none;
+	color: #b42318;
+	font: inherit;
+	font-size: 0.9rem;
+	text-decoration: underline;
+	cursor: pointer;
+}
