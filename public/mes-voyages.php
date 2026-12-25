@@ -111,15 +111,17 @@ require __DIR__ . '/../src/partials/header.php';
                         </span>
 
                         <div class="voyage-actions">
-                            <?php if ($v->getStatut() !== 'pret'): ?>
-                                <a href="propositions.php?voyage=<?= htmlspecialchars((string) $v->getId()) ?>" class="btn"><?= htmlspecialchars(Lang::t('mes_voyages.propositions')) ?></a>
-                            <?php else: ?>
-                                <a href="recapitulatif.php?voyage=<?= htmlspecialchars((string) $v->getId()) ?>" class="btn"><?= htmlspecialchars(Lang::t('mes_voyages.voir')) ?></a>
-                            <?php endif; ?>
-                            <a href="voyage-modifier.php?voyage=<?= htmlspecialchars((string) $v->getId()) ?>"><?= htmlspecialchars(Lang::t('mes_voyages.modifier')) ?></a>
-                            <a href="voyage-supprimer.php?voyage=<?= htmlspecialchars((string) $v->getId()) ?>" class="lien-danger"><?= htmlspecialchars(Lang::t('mes_voyages.supprimer')) ?></a>
+                            <div class="voyage-actions">
+                                <?php if ($v->getStatut() !== 'pret'): ?>
+                                    <a href="propositions.php?voyage=<?= htmlspecialchars((string) $v->getId()) ?>" class="btn"><?= htmlspecialchars(Lang::t('mes_voyages.propositions')) ?></a>
+                                <?php else: ?>
+                                    <a href="recapitulatif.php?voyage=<?= htmlspecialchars((string) $v->getId()) ?>" class="btn"><?= htmlspecialchars(Lang::t('mes_voyages.voir')) ?></a>
+                                <?php endif; ?>
+                                <a href="tache.php?voyage=<?= htmlspecialchars((string) $v->getId()) ?>"><?= htmlspecialchars(Lang::t('mes_voyages.taches')) ?></a>
+                                <a href="voyage-modifier.php?voyage=<?= htmlspecialchars((string) $v->getId()) ?>"><?= htmlspecialchars(Lang::t('mes_voyages.modifier')) ?></a>
+                                <a href="voyage-supprimer.php?voyage=<?= htmlspecialchars((string) $v->getId()) ?>" class="lien-danger"><?= htmlspecialchars(Lang::t('mes_voyages.supprimer')) ?></a>
+                            </div>
                         </div>
-                    </div>
                 </article>
             <?php endforeach; ?>
         </div>
